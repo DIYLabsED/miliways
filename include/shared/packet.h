@@ -20,6 +20,8 @@ typedef enum{
 	MW_PACKET_NONE,
 	MW_PACKET_JOIN_REQUEST,
 	MW_PACKET_JOIN_RESULT,
+	MW_PACKET_WORLD_STATE,
+	MW_PACKET_GAME_START
 
 } mw_packet_type;
 
@@ -28,7 +30,7 @@ typedef enum{
 typedef struct{
 
 	uint8_t type;
-	uint16_t length;
+	uint32_t length;
 
 } mw_packet_header;
 #pragma pack(pop)
