@@ -1,5 +1,6 @@
 #include <enet/enet.h>
 #include <stdlib.h>
+#include <time.h>
 
 #include "server/server_state.h"
 #include "shared/log.h"
@@ -9,6 +10,16 @@
 
 void read_world_args(int argc, char **argv){
 
+	g_server_global.create_new_world = mw_arg_exists(argc, argv, "--create-world") != -1;
+	g_server_global.world_seed = (uint64_t)mw_arg_get_ll(argc, argv, "--seed", (long long)time(NULL));
+	g_server_global.world_path = mw_arg_get_str(argc, argv, "--path", "default.mww");
+
+	if(g_server_global.create_new_world){
+		MW_LOG(MW_LOG_INFO, "Creating world at %s with seed %llu", g_server_global.world_path, g_server_global.world_seed);
+	}
+	else{
+		MW_LOG(MW_LOG_INFO, "Loading existing world at %s", g_server_global.world_path);
+	}
 
 }
 
