@@ -72,5 +72,3 @@ Miliways uses the following third-party libraries:
 The mining gameplay, and original idea for this game, were inspired by [Stardew Valley](https://www.stardewvalley.net/)'s mines.
 
 I had help on the gameplay and character designs by [Yoyo](https://github.com/leafcatmeow).
-
-hellooooo mrrrewww you get a headpat for being a lovely person, friend, and teacher!
