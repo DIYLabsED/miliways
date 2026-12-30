@@ -1,3 +1,10 @@
+/*
+	TODO:
+		-cleanup the gcc flag nonsense
+		-cleanup duplicate code in server and client build steps
+		
+*/
+
 #include <stdbool.h>
 #include <string.h>
 
@@ -19,10 +26,10 @@
 #define GAME_ASSETS_CL_COPY_DIR		BUILD_DIR CL_BUILD_SUBDIR GAME_ASSETS_SRC_DIR
 #define GAME_ASSETS_SV_COPY_DIR		BUILD_DIR SV_BUILD_SUBDIR GAME_ASSETS_SRC_DIR
 
-#define INCLUDE_DIR				"include"
+#define INCLUDE_DIR					"include"
 
 #define GCC_ENABLE_ALL_WARNINGS_AND_WHINE_ABOUT_THEM "-Wall", "-Wextra", "-Wpedantic", "-Werror"
-bool release_mode = false;
+bool pedantic = false;
 
 static Nob_File_Paths *scanDA = NULL;
 static bool walk_callback(Nob_Walk_Entry entry){
@@ -42,8 +49,8 @@ void handle_args(int argc, char **argv){
 
 	if(argc > 1){
 		for(int i = 0; i < argc; i++){
-			if(strcmp(argv[i], "--release") == 0){
-				release_mode = true;
+			if(strcmp(argv[i], "--pedantic") == 0){
+				pedantic = true;
 			}
 		}
 	}
@@ -94,7 +101,7 @@ int main(int argc, char **argv){
 	// Build server compile command
 	Nob_Cmd sv_build_cmd = {0};
 	nob_cmd_append(&sv_build_cmd, "gcc", "-O3", "-I" INCLUDE_DIR, "-o" BUILD_DIR SV_BUILD_SUBDIR SV_EXE_NAME);
-	if(!release_mode) nob_cmd_append(&sv_build_cmd, GCC_ENABLE_ALL_WARNINGS_AND_WHINE_ABOUT_THEM);
+	if(pedantic) nob_cmd_append(&sv_build_cmd, GCC_ENABLE_ALL_WARNINGS_AND_WHINE_ABOUT_THEM);
 
 	for(size_t i = 0; i < sv_src_files.count; i++){
 		nob_cmd_append(&sv_build_cmd, sv_src_files.items[i]);
@@ -124,7 +131,7 @@ int main(int argc, char **argv){
 	// Build client compile command
 	Nob_Cmd cl_build_cmd = {0};
 	nob_cmd_append(&cl_build_cmd, "gcc", "-O3", "-I" INCLUDE_DIR, "-o" BUILD_DIR CL_BUILD_SUBDIR CL_EXE_NAME);
-	if(!release_mode) nob_cmd_append(&cl_build_cmd, GCC_ENABLE_ALL_WARNINGS_AND_WHINE_ABOUT_THEM);
+	if(pedantic) nob_cmd_append(&cl_build_cmd, GCC_ENABLE_ALL_WARNINGS_AND_WHINE_ABOUT_THEM);
 	
 	for(size_t i = 0; i < cl_src_files.count; i++){
 		nob_cmd_append(&cl_build_cmd, cl_src_files.items[i]);
